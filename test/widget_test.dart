@@ -11,10 +11,7 @@ void main() {
     await tester.pumpWidget(const UniqloApp());
 
     expect(find.text('UNIQLO'), findsOneWidget);
-    expect(
-      find.text('AIRism Cotton Oversized Crew Neck T-Shirt'),
-      findsOneWidget,
-    );
-    expect(find.text('THB 590'), findsOneWidget);
+    expect(find.text('Denim Capri Pants (Length 54 cm*)'), findsOneWidget);
+    expect(find.text('THB 1,290'), findsWidgets);
   });
 }

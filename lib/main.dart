@@ -36,11 +36,17 @@ class _MyHomePageState extends State<MyHomePage> {
     return Scaffold(
       appBar: AppBar(title: Text(widget.title)),
       body: SafeArea(
-        child: ListView.builder(
-          itemBuilder: (BuildContext context, int index) {
-            return buildProductCard(Product.samples[index]);
-          },
-          itemCount: Product.samples.length,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 480),
+            child: ListView.builder(
+              padding: const EdgeInsets.all(12),
+              itemBuilder: (BuildContext context, int index) {
+                return buildProductCard(Product.samples[index]);
+              },
+              itemCount: Product.samples.length,
+            ),
+          ),
         ),
       ),
     );
@@ -48,15 +54,43 @@ class _MyHomePageState extends State<MyHomePage> {
 
   Widget buildProductCard(Product product) {
     return Card(
+      margin: const EdgeInsets.only(bottom: 16),
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Image(image: AssetImage(product.imageUrl)),
+          Container(
+            color: const Color(0xFFF5F5F5),
+            height: 260,
+            child: Image(
+              image: AssetImage(product.imageUrl),
+              fit: BoxFit.contain,
+            ),
+          ),
           Padding(
-            padding: const EdgeInsets.all(8.0),
+            padding: const EdgeInsets.all(12),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Text(product.imgLabel),
-                Text(product.price),
+                Text(
+                  product.imgLabel,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  product.price,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFFD7000F),
+                  ),
+                ),
               ],
             ),
           ),
